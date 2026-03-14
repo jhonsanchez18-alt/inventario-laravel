@@ -46,4 +46,10 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    // Relación de uno a muchos con ventas
+    public function ventas()
+    {
+        return $this->hasMany(Venta::class, 'usuario_id');  
+    }
 }
